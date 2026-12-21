@@ -121,7 +121,7 @@ Add screenshots to `docs/screenshots/` and reference them here once captured:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/contentflow-cms.git
+git clone https://github.com/ujjwal0701/contentflow-cms.git
 cd contentflow-cms
 ```
 
