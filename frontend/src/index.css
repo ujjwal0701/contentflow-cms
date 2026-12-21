@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-slate-900 font-sans;
+  }
+
+  * {
+    @apply border-slate-200;
+  }
+}
+
+/* Custom rich text editor styles */
+.ProseMirror {
+  @apply min-h-[340px] px-5 py-4 outline-none prose prose-slate max-w-none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #94a3b8;
+  pointer-events: none;
+  height: 0;
+}
+
+.ProseMirror pre {
+  @apply bg-slate-900 text-slate-100 rounded-lg p-4 font-mono text-sm overflow-x-auto;
+}
+
+.ProseMirror code {
+  @apply font-mono text-[0.9em];
+}
+
+.ProseMirror :not(pre) > code {
+  @apply bg-slate-100 text-teal-800 px-1.5 py-0.5 rounded;
+}
+
+.ProseMirror blockquote {
+  @apply border-l-4 border-brand-600 bg-brand-50/50 py-1 px-4 rounded-r-md not-italic text-slate-700;
+}
+
+.ProseMirror table {
+  @apply w-full border-collapse my-4;
+}
+
+.ProseMirror th,
+.ProseMirror td {
+  @apply border border-slate-300 px-3 py-2 text-left text-sm;
+}
+
+.ProseMirror th {
+  @apply bg-slate-50 font-semibold text-slate-700;
+}
+
+.ProseMirror img {
+  @apply rounded-lg max-w-full h-auto my-4;
+}
+
+.ProseMirror a {
+  @apply text-brand-700 underline underline-offset-2;
+}
+
+/* Clean custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
