@@ -46,9 +46,9 @@ class Command(BaseCommand):
         users_spec = [
             {
                 'email': 'admin@contentflow.local',
-                'username': 'maya.admin',
-                'first_name': 'Maya',
-                'last_name': 'Patel',
+                'username': 'ujjwal.admin',
+                'first_name': 'Ujjwal',
+                'last_name': 'Singh',
                 'role': User.Role.ADMIN,
                 'job_title': 'Platform Administrator',
                 'bio': 'Oversees editorial workflows, access control, and site-wide publishing standards.',
@@ -182,7 +182,7 @@ class Command(BaseCommand):
                 'Q4 Publishing Schedule',
                 'q4-publishing-schedule.csv',
                 'CSV calendar tracking planned article releases',
-                b'Week,Title,Category,Owner,Status\nWeek 1,Designing Reliable REST APIs,Engineering,Maya Patel,Published\nWeek 2,PostgreSQL Indexing Basics,Engineering,Sara Alvarez,Published\nWeek 3,Accessible Form Patterns,Design Systems,David Kim,Scheduled\n',
+                b'Week,Title,Category,Owner,Status\nWeek 1,Designing Reliable REST APIs,Engineering,Ujjwal Singh,Published\nWeek 2,PostgreSQL Indexing Basics,Engineering,Sara Alvarez,Published\nWeek 3,Accessible Form Patterns,Design Systems,David Kim,Scheduled\n',
                 'text/csv',
             ),
         ]
