@@ -103,12 +103,17 @@ contentflow-cms/
 
 ## Screenshots
 
-Add screenshots to `docs/screenshots/` and reference them here once captured:
+### Dashboard
+![ContentFlow Dashboard](docs/screenshots/dashboard.png)
 
-- `docs/screenshots/dashboard.png` — Dashboard metrics, charts, and recent activity
-- `docs/screenshots/editor.png` — Article editor with rich text toolbar and SEO panel
-- `docs/screenshots/media-library.png` — Media upload grid and preview inspector
-- `docs/screenshots/user-management.png` — Role management and permissions matrix
+### Article Editor & Rich Text Toolbar
+![ContentFlow Article Editor](docs/screenshots/editor.png)
+
+### Media Library
+![ContentFlow Media Library](docs/screenshots/media-library.png)
+
+### User Management & Role Permissions
+![ContentFlow User Management](docs/screenshots/user-management.png)
 
 ## Local Setup & Installation
 
