@@ -13,7 +13,8 @@
     },
     "backend": {
       "root": "backend",
-      "framework": "django"
+      "framework": "django",
+      "buildCommand": "PY=$(command -v python3 || command -v python); for cand in .vercel/python/services/*/.venv/bin/python .venv/bin/python; do [ -x \"$cand\" ] && PY=\"$cand\" && break; done; \"$PY\" scripts/vercel_migrate.py && \"$PY\" manage.py collectstatic --noinput"
     }
   },
   "rewrites": [

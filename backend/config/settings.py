@@ -100,6 +100,8 @@ if DATABASE_URL:
     query_params = parse_qs(parsed_db.query)
     if 'sslmode' in query_params and query_params['sslmode']:
         db_options['sslmode'] = query_params['sslmode'][0]
+    elif parsed_db.hostname and 'neon.tech' in parsed_db.hostname:
+        db_options['sslmode'] = 'require'
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -108,7 +110,9 @@ if DATABASE_URL:
             'PASSWORD': parsed_db.password or '',
             'HOST': parsed_db.hostname or '127.0.0.1',
             'PORT': str(parsed_db.port or 5432),
-            'CONN_MAX_AGE': 60,
+            # Serverless + PgBouncer transaction pooler safe settings
+            'CONN_MAX_AGE': 0,
+            'DISABLE_SERVER_SIDE_CURSORS': True,
             'OPTIONS': db_options,
         }
     }
