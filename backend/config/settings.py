@@ -5,6 +5,7 @@ Environment variables are loaded from backend/.env when present.
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 
 from dotenv import load_dotenv
 
@@ -21,12 +22,21 @@ def env_list(key: str, default: str = '') -> list[str]:
     return [item.strip() for item in raw.split(',') if item.strip()]
 
 
+IS_VERCEL = bool(os.getenv('VERCEL'))
+
 SECRET_KEY = os.getenv(
     'DJANGO_SECRET_KEY',
     'dev-only-insecure-change-this-key-in-production-contentflow-cms',
 )
-DEBUG = env_bool('DJANGO_DEBUG', True)
+DEBUG = env_bool('DJANGO_DEBUG', not IS_VERCEL)
 ALLOWED_HOSTS = env_list('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1')
+if IS_VERCEL:
+    for host in ('.vercel.app', '127.0.0.1', 'localhost'):
+        if host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
+    vercel_url = os.getenv('VERCEL_URL', '').strip()
+    if vercel_url and vercel_url not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(vercel_url)
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -80,10 +90,29 @@ TEMPLATES = [
 WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
-# Database: PostgreSQL by choice via DB_ENGINE=postgresql, SQLite fallback for quick local setup
+# Database: prefers DATABASE_URL (Neon/managed Postgres), then DB_ENGINE=postgresql, else SQLite
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
 DB_ENGINE = os.getenv('DB_ENGINE', 'sqlite').strip().lower()
 
-if DB_ENGINE == 'postgresql':
+if DATABASE_URL:
+    parsed_db = urlparse(DATABASE_URL)
+    db_options = {}
+    query_params = parse_qs(parsed_db.query)
+    if 'sslmode' in query_params and query_params['sslmode']:
+        db_options['sslmode'] = query_params['sslmode'][0]
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': parsed_db.path.lstrip('/'),
+            'USER': parsed_db.username or '',
+            'PASSWORD': parsed_db.password or '',
+            'HOST': parsed_db.hostname or '127.0.0.1',
+            'PORT': str(parsed_db.port or 5432),
+            'CONN_MAX_AGE': 60,
+            'OPTIONS': db_options,
+        }
+    }
+elif DB_ENGINE == 'postgresql':
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.postgresql',
@@ -124,12 +153,15 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# CORS configuration
+# CORS & CSRF configuration
 CORS_ALLOWED_ORIGINS = env_list(
     'CORS_ALLOWED_ORIGINS',
     'http://localhost:5173,http://127.0.0.1:5173',
 )
 CORS_ALLOW_CREDENTIALS = True
+CSRF_TRUSTED_ORIGINS = env_list('CSRF_TRUSTED_ORIGINS', '')
+if IS_VERCEL and 'https://*.vercel.app' not in CSRF_TRUSTED_ORIGINS:
+    CSRF_TRUSTED_ORIGINS.append('https://*.vercel.app')
 
 # Frontend URL used when generating password reset links
 FRONTEND_URL = os.getenv('FRONTEND_URL', 'http://localhost:5173').rstrip('/')
