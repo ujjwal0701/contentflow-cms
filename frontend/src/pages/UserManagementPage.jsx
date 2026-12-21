@@ -264,7 +264,7 @@ export default function UserManagementPage() {
                   {item.permissions.map((perm) => (
                     <li key={perm} className="flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-brand-600" />
-                      <span className="capitalize">{perm.replaceAll('_', ' ')}</span>
+                      <span className="capitalize">{perm.replaceAll('_', ' ').replace(/\bseo\b/gi, 'SEO')}</span>
                     </li>
                   ))}
                 </ul>
